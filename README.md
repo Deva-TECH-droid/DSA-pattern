@@ -62,20 +62,32 @@ function maxSumSubarray(nums, k) {
 }
 ```
 
-*#*Python Solution:**
-```python
-def max_sum_subarray(nums, k):
-    max_sum = float('-inf')
-    window_sum = 0
+*#*java Solution:**
+```java
+class Solution {
+    public static int maxSumSubarray(int[] nums, int k) {
+        int maxSum = Integer.MIN_VALUE;
+        int windowSum = 0;
 
-    for i in range(len(nums)):
-        window_sum += nums[i]
+        for (int i = 0; i < nums.length; i++) {
+            windowSum += nums[i];
 
-        if i >= k - 1:
-            max_sum = max(max_sum, window_sum)
-            window_sum -= nums[i - k + 1]
+            if (i >= k - 1) {
+                maxSum = Math.max(maxSum, windowSum);
+                windowSum -= nums[i - k + 1];
+            }
+        }
+        return maxSum;
+    }
 
-    return max_sum
+    // Optional: main method to test
+    public static void main(String[] args) {
+        int[] nums = {2, 1, 5, 1, 3, 2};
+        int k = 3;
+        System.out.println(maxSumSubarray(nums, k)); // Output: 9
+    }
+}
+
 ```
 
 <span style="color:orange; font-weight=800;">Time Complexity - </span><span style="color:#e20421;">O(N), where N is the number of elements in the `nums` array. We iterate through the </span>array only once.
@@ -122,21 +134,31 @@ function longestSubstring(s) {
 }
 ```
 
-*#*Python Solution:**
-```python
-def longest_substring(s):
-    max_length = 0
-    start = 0
-    seen = {}
+*#*java Solution:**
+```java
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int l = 0;
+        int len = 0;
 
-    for end in range(len(s)):
-        if s[end] in seen and seen[s[end]] >= start:
-            start = seen[s[end]] + 1
+        HashMap<Character, Integer> map = new HashMap<>();
 
-        max_length = max(max_length, end - start + 1)
-        seen[s[end]] = end
+        for (int r = 0; r < s.length(); r++) {
+            char c = s.charAt(r);
 
-    return max_length
+            if (map.containsKey(c)) {
+                // jump left pointer
+                l = Math.max(l, map.get(c) + 1);
+            }
+
+            map.put(c, r); // update latest index
+            len = Math.max(len, r - l + 1);
+        }
+
+        return len;
+    }
+}
+
 ```
 
 <span style="color:orange; font-weight=800;">Time Complexity - </span><span style="color:#e20421;">O(N), where N is the length of the string `s`. We iterate through the string only once.</span>
@@ -186,17 +208,24 @@ function twoSum(nums, target) {
 <span style="color:orange; font-weight=800;">Time Complexity - </span><span style="color:#e20421;">O(N), where N is the number of elements in the **`nums`** array.</span>
 <span style="color:orange; font-weight=800;">Space Complexity - </span><span style="color:#e20421;"> O(N), where N is the number of elements in the **`nums`** array.</span>
 
-### Python Solution:
+### Java Solution:
 
-```python
-def two_sum(nums, target):
-    numToIndex = {}
-    for i, num in enumerate(nums):
-        complement = target - num
-        if complement in numToIndex:
-            return [numToIndex[complement], i]
-        numToIndex[num] = i
-    return None
+```java
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+
+                if (nums[i] + nums[j] == target) {
+                    return new int[]{i, j};
+                }
+            }
+        }
+        return new int[]{};
+    }
+}
+
 ```
 
 <span style="color:orange; font-weight=800;">Time Complexity - </span><span style="color:#e20421;">O(N), where N is the number of elements in the **`nums`** array.</span>
@@ -257,26 +286,36 @@ function maxArea(height) {
 <span style="color:orange; font-weight=800;">Time Complexity - </span><span style="color:#e20421;">O(N), where N is the number of elements in the **`height`** array.</span>
 <span style="color:orange; font-weight=800;">Space Complexity - </span><span style="color:#e20421;"> O(1).</span>
 
-### Python Solution:
+### Java Solution:
 
-```python
-def max_area(height):
-    maxArea = 0
-    left = 0
-    right = len(height) - 1
+```java
+class Solution {
+    public int maxArea(int[] height) {
 
-    while left < right:
-        width = right - left
-        h = min(height[left], height[right])
-        area = width * h
-        maxArea = max(maxArea, area)
+        int left = 0;
+        int right = height.length - 1;
+        int maxWater = 0;
 
-        if height[left] < height[right]:
-            left += 1
-        else:
-            right -= 1
+        while (left < right) {
 
-    return maxArea
+            int width = right - left;
+            int minHeight = Math.min(height[left], height[right]);
+            int area = width * minHeight;
+
+            maxWater = Math.max(maxWater, area);
+
+            // Greedy move
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        return maxWater;
+    }
+}
+
 ```
 
 <span style="color:orange; font-weight=800;">Time Complexity - </span><span style="color:#e20421;">O(N), where N is the number of elements in the **`height`** array.</span>
